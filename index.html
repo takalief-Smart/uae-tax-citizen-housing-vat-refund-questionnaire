@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان استرداد ضريبة المسكن الجديد للمواطنين - تكاليف | الاستشارات الضريبية في الإمارات</title>
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SheetJS -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-bottom: 3px solid #52b788;
+        }
+        
+        .company-badge {
+            background: rgba(82, 183, 136, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            border: 1px solid #52b788;
+            color: white;
+        }
+        
+        .uae-badge {
+            background: linear-gradient(135deg, #00732f 0%, #c8102e 100%);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+        
+        .citizen-badge {
+            background: #1e4a3b;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+            background-color: #f8faf8;
+            border: 1px solid #e4f2e4;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            color: white;
+            border-radius: 20px 20px 0 0 !important;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid #52b788;
+        }
+        
+        .btn-custom {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            background: #2d6a4e;
+            transform: scale(1.05);
+            color: white;
+        }
+        
+        .btn-excel {
+            background: #1e4a3b;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .btn-excel:hover {
+            background: #2d6a4e;
+            color: white;
+        }
+        
+        .btn-pdf {
+            background: #4a6b5a;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .form-label {
+            color: #2d6a4e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e4f2e4;
+            border-radius: 10px;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #52b788;
+            box-shadow: 0 0 0 0.2rem rgba(82, 183, 136, 0.25);
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e4f2e4;
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-color: #52b788;
+        }
+        
+        .section-title {
+            color: #1e4a3b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #52b788;
+            display: inline-block;
+        }
+        
+        .section-title i {
+            color: #52b788;
+            margin-left: 10px;
+        }
+        
+        .info-box {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid #52b788;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid #ffc107;
+        }
+        
+        .declaration-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.2rem;
+            border: 1px solid #dee2e6;
+            margin-top: 1.5rem;
+        }
+        
+        .required-field::after {
+            content: "*";
+            color: #dc3545;
+            margin-right: 4px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+            border-radius: 50px 50px 0 0;
+            border-top: 3px solid #52b788;
+        }
+        
+        .footer-links {
+            color: #e4f2e4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links:hover {
+            color: #52b788;
+        }
+        
+        .contact-item {
+            margin-bottom: 10px;
+            color: #e4f2e4;
+        }
+        
+        .contact-item i {
+            color: #52b788;
+            margin-left: 10px;
+            width: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(82, 183, 136, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            color: #52b788;
+            transition: all 0.3s ease;
+            border: 1px solid #52b788;
+        }
+        
+        .social-icon:hover {
+            background: #52b788;
+            color: #0e3b2c;
+            transform: translateY(-3px);
+        }
+        
+        .nav-tabs-custom {
+            border-bottom: 3px solid #52b788;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            border-radius: 50px;
+            padding: 0.5rem;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            color: white !important;
+            font-weight: 600;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs-custom .nav-link i {
+            color: white;
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            color: #1e4a3b !important;
+            background: #52b788;
+            border: 2px solid white;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #52b788;
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e4f2e4;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .preview-label {
+            font-weight: 600;
+            color: #1e4a3b;
+            width: 45%;
+        }
+        
+        .preview-value {
+            color: #2d6a4e;
+            width: 55%;
+            text-align: left;
+        }
+        
+        .status-approved {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            color: #ffc107;
+            font-weight: 600;
+        }
+        
+        .status-rejected {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .currency-badge {
+            background: #52b788;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .doc-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #e4f2e4;
+        }
+        
+        .add-doc-btn {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .add-doc-btn:hover {
+            background: #2d6a4e;
+        }
+        
+        .remove-doc-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        
+        .remove-doc-btn:hover {
+            background: #c82333;
+        }
+        
+        #pdf-export-container {
+            position: fixed;
+            top: -99999px;
+            left: -99999px;
+            width: 800px;
+            background: white;
+            z-index: 9999;
+            padding: 30px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .pdf-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            direction: rtl;
+        }
+        
+        .pdf-cover {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .pdf-section-title {
+            color: #1e4a3b;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #52b788;
+        }
+        
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11px;
+            border: 1px solid #52b788;
+        }
+        
+        .pdf-table th {
+            background: #1e4a3b;
+            color: white;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .pdf-table td {
+            padding: 6px;
+            border: 1px solid #e4f2e4;
+            text-align: center;
+        }
+        
+        .pdf-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="main-header text-center no-print">
+        <div class="container">
+            <span class="company-badge mb-3">
+                <i class="fas fa-file-invoice-dollar me-2"></i>تكاليف | حلول أعمال ذكية
+                <span class="uae-badge"><i class="fas fa-flag me-1"></i>الإمارات العربية المتحدة</span>
+                <span class="citizen-badge"><i class="fas fa-users me-1"></i>خدمة المواطنين</span>
+            </span>
+            <h1 class="display-4 fw-bold mt-3" style="color: white;">
+                <i class="fas fa-home me-3"></i>
+                استبيان استرداد ضريبة المسكن الجديد للمواطنين
+            </h1>
+            <p class="lead" style="color: white;">خدمة الاستشارات الضريبية في الإمارات - جمع بيانات استرداد ضريبة القيمة المضافة للمواطنين عند بناء أو شراء مسكن جديد</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs-custom nav-fill" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="data-entry-tab" data-bs-toggle="tab" data-bs-target="#dataEntry" type="button" role="tab">
+                    <i class="fas fa-edit me-2"></i> استبيان المعلومات
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="preview-tab" data-bs-toggle="tab" data-bs-target="#preview" type="button" role="tab">
+                    <i class="fas fa-eye me-2"></i> معاينة التقرير
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Tab 1: Data Entry -->
+            <div class="tab-pane fade show active" id="dataEntry" role="tabpanel">
+                <!-- بيانات المواطن الأساسية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-user-circle"></i> بيانات المواطن الأساسية</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">الاسم الكامل (بالعربية)</label>
+                            <input type="text" class="form-control" id="citizenNameAr" placeholder="أدخل الاسم الكامل بالعربية">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">الاسم الكامل (بالإنجليزية)</label>
+                            <input type="text" class="form-control" id="citizenNameEn" placeholder="Full Name in English">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label required-field">رقم الهوية الإماراتية</label>
+                            <input type="text" class="form-control" id="emiratesId" placeholder="مثال: 784-1234-5678901-2">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label required-field">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phoneNumber" placeholder="+971 XX XXX XXXX">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label required-field">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الإمارة</label>
+                            <select class="form-select" id="emirate">
+                                <option value="">اختر الإمارة</option>
+                                <option value="أبوظبي">أبوظبي</option>
+                                <option value="دبي">دبي</option>
+                                <option value="الشارقة">الشارقة</option>
+                                <option value="عجمان">عجمان</option>
+                                <option value="أم القيوين">أم القيوين</option>
+                                <option value="رأس الخيمة">رأس الخيمة</option>
+                                <option value="الفجيرة">الفجيرة</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">تاريخ التعبئة</label>
+                            <input type="date" class="form-control" id="submissionDate" value="2026-03-25">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معلومات المسكن -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-home"></i> معلومات المسكن</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">نوع المسكن</label>
+                            <select class="form-select" id="propertyType">
+                                <option value="">اختر النوع</option>
+                                <option value="فيلا">فيلا (منفصلة)</option>
+                                <option value="تاون هاوس">تاون هاوس</option>
+                                <option value="شقة">شقة سكنية</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">طريقة الحصول على المسكن</label>
+                            <select class="form-select" id="acquisitionMethod">
+                                <option value="">اختر الطريقة</option>
+                                <option value="شراء من المطور">شراء من المطور العقاري</option>
+                                <option value="بناء ذاتي">بناء ذاتي (مقاولة)</option>
+                                <option value="شراء من سوق ثانوي">شراء من السوق الثانوي</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">عنوان المسكن</label>
+                            <input type="text" class="form-control" id="propertyAddress" placeholder="المنطقة - الشارع - رقم العقار">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">رقم الصك / عقد الملكية</label>
+                            <input type="text" class="form-control" id="titleDeedNumber" placeholder="رقم صك الملكية">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">مساحة الأرض (قدم مربع)</label>
+                            <input type="number" class="form-control" id="landArea" placeholder="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">مساحة البناء (قدم مربع)</label>
+                            <input type="number" class="form-control" id="builtArea" placeholder="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">عدد الغرف</label>
+                            <input type="number" class="form-control" id="bedrooms" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل التكاليف والضرائب -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-money-bill-wave"></i> تفاصيل التكاليف والضرائب</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">قيمة المسكن (قبل الضريبة)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="propertyValue" placeholder="0.00">
+                                <span class="input-group-text">درهم</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">ضريبة القيمة المضافة المدفوعة (5%)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="vatPaid" placeholder="0.00">
+                                <span class="input-group-text">درهم</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">رسوم التسجيل والخدمات</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="registrationFees" placeholder="0.00">
+                                <span class="input-group-text">درهم</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">رسوم المقاول (إن وجدت)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="contractorFees" placeholder="0.00">
+                                <span class="input-group-text">درهم</span>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">قيمة الضريبة المطلوب استردادها</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="refundAmount" placeholder="0.00" readonly style="background: #e8f5e9; font-weight: bold;">
+                                <span class="input-group-text">درهم</span>
+                            </div>
+                            <div class="small text-muted mt-1">* يتم حسابها تلقائياً بقيمة 5% من قيمة المسكن (بحد أقصى 500,000 درهم)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حالة طلب الاسترداد -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-file-alt"></i> حالة طلب الاسترداد</h3>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">هل تم تقديم طلب الاسترداد؟</label>
+                            <select class="form-select" id="refundRequested" onchange="toggleRefundDetails()">
+                                <option value="لا">لا</option>
+                                <option value="نعم">نعم</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3" id="refundDateDiv" style="display: none;">
+                            <label class="form-label">تاريخ تقديم الطلب</label>
+                            <input type="date" class="form-control" id="refundDate">
+                        </div>
+                        <div class="col-md-4 mb-3" id="refundStatusDiv" style="display: none;">
+                            <label class="form-label">حالة الطلب</label>
+                            <select class="form-select" id="refundStatus">
+                                <option value="قيد المعالجة">قيد المعالجة</option>
+                                <option value="تمت الموافقة">تمت الموافقة</option>
+                                <option value="تم الرفض">تم الرفض</option>
+                                <option value="تم الصرف">تم الصرف</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-3" id="refundNotesDiv" style="display: none;">
+                            <label class="form-label">ملاحظات حول الطلب</label>
+                            <textarea class="form-control" id="refundNotes" rows="2" placeholder="أي ملاحظات حول طلب الاسترداد"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المستندات المرفقة مع إضافة مستندات متعددة -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-paperclip"></i> المستندات المرفقة</h3>
+                    <div class="info-box mb-3">
+                        <i class="fas fa-info-circle text-success me-2"></i>
+                        <strong>ملاحظة:</strong> يمكنك إضافة عدد غير محدود من المستندات. يرجى تحديد نوع المستند ووصف مختصر.
+                    </div>
+                    <div id="documentsContainer">
+                        <!-- سيتم إضافة المستندات هنا ديناميكياً -->
+                        <div class="doc-item" id="defaultDoc">
+                            <div class="row">
+                                <div class="col-md-5 mb-2">
+                                    <label class="form-label">نوع المستند</label>
+                                    <select class="form-select" id="docType_1">
+                                        <option value="بطاقة الهوية الإماراتية">بطاقة الهوية الإماراتية</option>
+                                        <option value="صك الملكية / عقد البيع">صك الملكية / عقد البيع</option>
+                                        <option value="الفاتورة الضريبية">الفاتورة الضريبية</option>
+                                        <option value="إثبات السداد">إثبات السداد</option>
+                                        <option value="عقد المقاولة">عقد المقاولة</option>
+                                        <option value="أخرى">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5 mb-2">
+                                    <label class="form-label">وصف المستند</label>
+                                    <input type="text" class="form-control" id="docDesc_1" placeholder="وصف مختصر للمستند">
+                                </div>
+                                <div class="col-md-2 mb-2 d-flex align-items-end">
+                                    <button type="button" class="btn btn-sm remove-doc-btn" onclick="removeDocument(1)" style="display: none;" id="removeDocBtn_1">
+                                        <i class="fas fa-trash me-1"></i> حذف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm add-doc-btn mt-2" onclick="addDocument()">
+                        <i class="fas fa-plus me-1"></i> إضافة مستند آخر
+                    </button>
+                </div>
+
+                <!-- معلومات إضافية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-info-circle"></i> معلومات إضافية</h3>
+                    <div class="mb-3">
+                        <label class="form-label">أي معلومات إضافية حول طلب الاسترداد</label>
+                        <textarea class="form-control" id="additionalInfo" rows="3" placeholder="أي معلومات إضافية مثل: ملاحظات على الطلب، تواصل مع الهيئة، تحديات واجهتكم..."></textarea>
+                    </div>
+                </div>
+
+                <!-- إقرار وتوقيع -->
+                <div class="declaration-box">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="declarationCheck">
+                                <label class="form-check-label" for="declarationCheck">
+                                    أقر بأن جميع البيانات المقدمة في هذا الاستبيان صحيحة وكاملة، وأتحمل مسؤولية دقتها. وأقر بأن المسكن هو أول مسكن مملوك لي أو لزوجتي، ولم يسبق لي الحصول على إعفاء ضريبي لمسكن آخر.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">اسم المواطن</label>
+                            <input type="text" class="form-control" id="declarantName" placeholder="الاسم الكامل">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">التاريخ</label>
+                            <input type="date" class="form-control" id="declarationDate" value="2026-03-25">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 mb-4">
+                    <button class="btn btn-custom btn-lg" onclick="refreshPreview()"><i class="fas fa-sync-alt me-2"></i> تحديث المعاينة</button>
+                    <button class="btn btn-custom btn-lg mx-2" onclick="resetForm()"><i class="fas fa-undo me-2"></i> إعادة تعيين</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Preview -->
+            <div class="tab-pane fade" id="preview" role="tabpanel">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-file-alt me-2"></i> معاينة تقرير استرداد ضريبة المسكن الجديد</div>
+                    <div class="card-body" id="previewContent"></div>
+                </div>
+                <div class="text-center mb-4 no-print">
+                    <button class="btn btn-excel btn-lg mx-2" onclick="exportToExcel()"><i class="fas fa-file-excel me-2"></i> تصدير (Excel)</button>
+                    <button class="btn btn-pdf btn-lg mx-2" onclick="exportToPDF(event)"><i class="fas fa-file-pdf me-2"></i> تصدير التقرير (PDF)</button>
+                    <button class="btn btn-custom btn-lg mx-2" onclick="window.print()"><i class="fas fa-print me-2"></i> طباعة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer no-print">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;">تكاليف - حلول أعمال ذكية</h5>
+                    <p style="color: #e4f2e4;">نقدم خدمات الاستشارات الضريبية في الإمارات العربية المتحدة.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;"><i class="fas fa-address-card me-2"></i>معلومات الاتصال</h5>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i> دبي - الإمارات العربية المتحدة</div>
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+97145678901" class="footer-links">+971 4 567 8901</a></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:tax@takalief.com" class="footer-links">tax@takalief.com</a></div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;"><i class="fas fa-share-alt me-2"></i>تابعنا على</h5>
+                    <div class="text-center">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0" style="color: #e4f2e4;"><i class="fas fa-copyright me-2" style="color: #52b788;"></i>2026 تكاليف - جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="pdf-export-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let docCounter = 1;
+        
+        function addDocument() {
+            docCounter++;
+            var container = document.getElementById('documentsContainer');
+            var newDoc = document.createElement('div');
+            newDoc.className = 'doc-item';
+            newDoc.id = 'doc_' + docCounter;
+            newDoc.innerHTML = `
+                <div class="row">
+                    <div class="col-md-5 mb-2">
+                        <label class="form-label">نوع المستند</label>
+                        <select class="form-select" id="docType_${docCounter}">
+                            <option value="بطاقة الهوية الإماراتية">بطاقة الهوية الإماراتية</option>
+                            <option value="صك الملكية / عقد البيع">صك الملكية / عقد البيع</option>
+                            <option value="الفاتورة الضريبية">الفاتورة الضريبية</option>
+                            <option value="إثبات السداد">إثبات السداد</option>
+                            <option value="عقد المقاولة">عقد المقاولة</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5 mb-2">
+                        <label class="form-label">وصف المستند</label>
+                        <input type="text" class="form-control" id="docDesc_${docCounter}" placeholder="وصف مختصر للمستند">
+                    </div>
+                    <div class="col-md-2 mb-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-sm remove-doc-btn" onclick="removeDocument(${docCounter})">
+                            <i class="fas fa-trash me-1"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newDoc);
+            
+            // Show remove button for default document
+            document.getElementById('removeDocBtn_1').style.display = 'inline-block';
+            refreshPreview();
+        }
+        
+        function removeDocument(id) {
+            var element = document.getElementById('doc_' + id);
+            if (element) {
+                element.remove();
+                refreshPreview();
+            }
+        }
+        
+        function getDocumentsData() {
+            var documents = [];
+            for (var i = 1; i <= docCounter; i++) {
+                var element = document.getElementById('doc_' + i);
+                if (element) {
+                    var docType = document.getElementById('docType_' + i);
+                    var docDesc = document.getElementById('docDesc_' + i);
+                    if (docType && docType.value) {
+                        documents.push({
+                            type: docType.value,
+                            description: docDesc ? docDesc.value : ''
+                        });
+                    }
+                }
+            }
+            return documents;
+        }
+        
+        function calculateRefund() {
+            var propertyValue = parseFloat(document.getElementById('propertyValue').value) || 0;
+            var vatPaid = parseFloat(document.getElementById('vatPaid').value) || 0;
+            var maxRefund = 500000;
+            var calculatedVat = propertyValue * 0.05;
+            var refundAmount = Math.min(calculatedVat, vatPaid, maxRefund);
+            
+            document.getElementById('refundAmount').value = refundAmount.toFixed(2);
+            return refundAmount;
+        }
+        
+        function toggleRefundDetails() {
+            var refundRequested = document.getElementById('refundRequested').value;
+            var refundDateDiv = document.getElementById('refundDateDiv');
+            var refundStatusDiv = document.getElementById('refundStatusDiv');
+            var refundNotesDiv = document.getElementById('refundNotesDiv');
+            
+            if (refundRequested === 'نعم') {
+                refundDateDiv.style.display = 'block';
+                refundStatusDiv.style.display = 'block';
+                refundNotesDiv.style.display = 'block';
+            } else {
+                refundDateDiv.style.display = 'none';
+                refundStatusDiv.style.display = 'none';
+                refundNotesDiv.style.display = 'none';
+            }
+            refreshPreview();
+        }
+        
+        function getFieldValue(id, defaultValue) {
+            if (defaultValue === undefined) defaultValue = '—';
+            var element = document.getElementById(id);
+            return element && element.value.trim() !== '' ? element.value.trim() : defaultValue;
+        }
+        
+        function refreshPreview() {
+            calculateRefund();
+            var refundRequested = document.getElementById('refundRequested').value;
+            var refundStatus = document.getElementById('refundStatus').value;
+            var documents = getDocumentsData();
+            var statusClass = '';
+            if (refundStatus === 'تمت الموافقة' || refundStatus === 'تم الصرف') statusClass = 'status-approved';
+            else if (refundStatus === 'قيد المعالجة') statusClass = 'status-pending';
+            else if (refundStatus === 'تم الرفض') statusClass = 'status-rejected';
+            
+            var documentsHtml = '';
+            if (documents.length === 0) {
+                documentsHtml = '<div class="text-muted text-center py-2">لا توجد مستندات مرفقة</div>';
+            } else {
+                for (var i = 0; i < documents.length; i++) {
+                    var d = documents[i];
+                    documentsHtml += `<div class="preview-item"><span class="preview-label">${d.type}</span><span class="preview-value">${d.description || '—'}</span></div>`;
+                }
+            }
+            
+            var previewHtml = `
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-user-circle me-2"></i>بيانات المواطن</h4>
+                    <div class="preview-item"><span class="preview-label">الاسم الكامل (عربي)</span><span class="preview-value">${getFieldValue('citizenNameAr')}</span></div>
+                    <div class="preview-item"><span class="preview-label">الاسم الكامل (إنجليزي)</span><span class="preview-value">${getFieldValue('citizenNameEn')}</span></div>
+                    <div class="preview-item"><span class="preview-label">رقم الهوية الإماراتية</span><span class="preview-value">${getFieldValue('emiratesId')}</span></div>
+                    <div class="preview-item"><span class="preview-label">رقم الهاتف</span><span class="preview-value">${getFieldValue('phoneNumber')}</span></div>
+                    <div class="preview-item"><span class="preview-label">البريد الإلكتروني</span><span class="preview-value">${getFieldValue('email')}</span></div>
+                    <div class="preview-item"><span class="preview-label">الإمارة</span><span class="preview-value">${getFieldValue('emirate')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-home me-2"></i>معلومات المسكن</h4>
+                    <div class="preview-item"><span class="preview-label">نوع المسكن</span><span class="preview-value">${getFieldValue('propertyType')}</span></div>
+                    <div class="preview-item"><span class="preview-label">طريقة الحصول على المسكن</span><span class="preview-value">${getFieldValue('acquisitionMethod')}</span></div>
+                    <div class="preview-item"><span class="preview-label">عنوان المسكن</span><span class="preview-value">${getFieldValue('propertyAddress')}</span></div>
+                    <div class="preview-item"><span class="preview-label">رقم الصك / عقد الملكية</span><span class="preview-value">${getFieldValue('titleDeedNumber')}</span></div>
+                    <div class="preview-item"><span class="preview-label">مساحة الأرض</span><span class="preview-value">${getFieldValue('landArea')} قدم²</span></div>
+                    <div class="preview-item"><span class="preview-label">مساحة البناء</span><span class="preview-value">${getFieldValue('builtArea')} قدم²</span></div>
+                    <div class="preview-item"><span class="preview-label">عدد الغرف</span><span class="preview-value">${getFieldValue('bedrooms')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-money-bill-wave me-2"></i>تفاصيل التكاليف والضرائب</h4>
+                    <div class="preview-item"><span class="preview-label">قيمة المسكن (قبل الضريبة)</span><span class="preview-value">${getFieldValue('propertyValue', '0')} درهم</span></div>
+                    <div class="preview-item"><span class="preview-label">ضريبة القيمة المضافة المدفوعة (5%)</span><span class="preview-value">${getFieldValue('vatPaid', '0')} درهم</span></div>
+                    <div class="preview-item"><span class="preview-label">رسوم التسجيل والخدمات</span><span class="preview-value">${getFieldValue('registrationFees', '0')} درهم</span></div>
+                    <div class="preview-item"><span class="preview-label">رسوم المقاول</span><span class="preview-value">${getFieldValue('contractorFees', '0')} درهم</span></div>
+                    <div class="preview-item" style="background: #e8f5e9;"><span class="preview-label"><strong>قيمة الضريبة المستحقة للاسترداد</strong></span><span class="preview-value"><strong>${document.getElementById('refundAmount').value} درهم</strong></span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-file-alt me-2"></i>حالة طلب الاسترداد</h4>
+                    <div class="preview-item"><span class="preview-label">تم تقديم الطلب</span><span class="preview-value">${getFieldValue('refundRequested')}</span></div>
+                    ${refundRequested === 'نعم' ? `<div class="preview-item"><span class="preview-label">تاريخ تقديم الطلب</span><span class="preview-value">${getFieldValue('refundDate')}</span></div>` : ''}
+                    ${refundRequested === 'نعم' ? `<div class="preview-item"><span class="preview-label">حالة الطلب</span><span class="preview-value"><span class="${statusClass}">${getFieldValue('refundStatus')}</span></span></div>` : ''}
+                    ${refundRequested === 'نعم' ? `<div class="preview-item"><span class="preview-label">ملاحظات</span><span class="preview-value">${getFieldValue('refundNotes')}</span></div>` : ''}
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-paperclip me-2"></i>المستندات المرفقة</h4>
+                    ${documentsHtml}
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-info-circle me-2"></i>معلومات إضافية</h4>
+                    <div class="preview-item"><span class="preview-label">ملاحظات إضافية</span><span class="preview-value">${getFieldValue('additionalInfo')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-signature me-2"></i>الإقرار والتوقيع</h4>
+                    <div class="preview-item"><span class="preview-label">اسم المواطن</span><span class="preview-value">${getFieldValue('declarantName')}</span></div>
+                    <div class="preview-item"><span class="preview-label">التاريخ</span><span class="preview-value">${getFieldValue('declarationDate')}</span></div>
+                    <div class="preview-item"><span class="preview-label">حالة الإقرار</span><span class="preview-value">${document.getElementById('declarationCheck').checked ? 'تم الإقرار' : 'لم يتم الإقرار'}</span></div>
+                </div>
+                
+                <div class="preview-card text-center">
+                    <hr>
+                    <p style="color: #1e4a3b; font-weight: 600;"><i class="fas fa-check-circle me-2"></i>تم تعبئة استبيان استرداد ضريبة المسكن الجديد بنجاح</p>
+                    <p class="text-muted small">تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}</p>
+                </div>
+            `;
+            document.getElementById('previewContent').innerHTML = previewHtml;
+        }
+        
+        function resetForm() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع البيانات؟')) {
+                location.reload();
+            }
+        }
+        
+        function exportToExcel() {
+            var citizenName = getFieldValue('citizenNameAr', 'مواطن');
+            var refundAmount = document.getElementById('refundAmount').value;
+            var documents = getDocumentsData();
+            
+            var excelData = [
+                ['استبيان استرداد ضريبة المسكن الجديد للمواطنين - تكاليف (الإمارات)'],
+                ['تاريخ التقرير', new Date().toLocaleDateString('ar-EG')],
+                ['اسم المواطن', citizenName],
+                ['رقم الهوية', getFieldValue('emiratesId')],
+                [],
+                ['1. بيانات المواطن الأساسية'],
+                ['الاسم الكامل (عربي)', getFieldValue('citizenNameAr')],
+                ['الاسم الكامل (إنجليزي)', getFieldValue('citizenNameEn')],
+                ['رقم الهوية الإماراتية', getFieldValue('emiratesId')],
+                ['رقم الهاتف', getFieldValue('phoneNumber')],
+                ['البريد الإلكتروني', getFieldValue('email')],
+                ['الإمارة', getFieldValue('emirate')],
+                [],
+                ['2. معلومات المسكن'],
+                ['نوع المسكن', getFieldValue('propertyType')],
+                ['طريقة الحصول على المسكن', getFieldValue('acquisitionMethod')],
+                ['عنوان المسكن', getFieldValue('propertyAddress')],
+                ['رقم الصك / عقد الملكية', getFieldValue('titleDeedNumber')],
+                ['مساحة الأرض', getFieldValue('landArea') + ' قدم²'],
+                ['مساحة البناء', getFieldValue('builtArea') + ' قدم²'],
+                ['عدد الغرف', getFieldValue('bedrooms')],
+                [],
+                ['3. تفاصيل التكاليف والضرائب'],
+                ['قيمة المسكن (قبل الضريبة)', getFieldValue('propertyValue', '0') + ' درهم'],
+                ['ضريبة القيمة المضافة المدفوعة (5%)', getFieldValue('vatPaid', '0') + ' درهم'],
+                ['رسوم التسجيل والخدمات', getFieldValue('registrationFees', '0') + ' درهم'],
+                ['رسوم المقاول', getFieldValue('contractorFees', '0') + ' درهم'],
+                ['قيمة الضريبة المستحقة للاسترداد', refundAmount + ' درهم'],
+                [],
+                ['4. حالة طلب الاسترداد'],
+                ['تم تقديم الطلب', getFieldValue('refundRequested')],
+                getFieldValue('refundRequested') === 'نعم' ? ['تاريخ تقديم الطلب', getFieldValue('refundDate')] : null,
+                getFieldValue('refundRequested') === 'نعم' ? ['حالة الطلب', getFieldValue('refundStatus')] : null,
+                getFieldValue('refundRequested') === 'نعم' ? ['ملاحظات', getFieldValue('refundNotes')] : null,
+                [],
+                ['5. المستندات المرفقة'],
+                ['نوع المستند', 'وصف المستند']
+            ];
+            
+            for (var i = 0; i < documents.length; i++) {
+                excelData.push([documents[i].type, documents[i].description]);
+            }
+            
+            excelData.push([], ['6. معلومات إضافية']);
+            excelData.push(['ملاحظات إضافية', getFieldValue('additionalInfo')]);
+            
+            excelData.push([], ['7. الإقرار والتوقيع']);
+            excelData.push(['اسم المواطن', getFieldValue('declarantName')]);
+            excelData.push(['التاريخ', getFieldValue('declarationDate')]);
+            excelData.push(['حالة الإقرار', document.getElementById('declarationCheck').checked ? 'تم الإقرار' : 'لم يتم الإقرار']);
+            excelData.push([], ['للتواصل: tax@takalief.com | +971 4 567 8901'], ['www.takalief.com']);
+            
+            var filteredData = excelData.filter(row => row !== null);
+            
+            var wb = XLSX.utils.book_new();
+            var ws = XLSX.utils.aoa_to_sheet(filteredData);
+            XLSX.utils.book_append_sheet(wb, ws, 'استرداد ضريبة المسكن');
+            XLSX.writeFile(wb, 'Housing_Tax_Refund_' + citizenName.replace(/\s/g, '_') + '_' + new Date().toISOString().slice(0,10) + '.xlsx');
+            alert('تم تصدير استبيان Excel بنجاح!');
+        }
+        
+        async function exportToPDF(event) {
+            try {
+                var exportBtn = event.target;
+                var originalText = exportBtn.innerHTML;
+                exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> جاري إعداد التقرير...';
+                exportBtn.disabled = true;
+                
+                var pdfContainer = document.getElementById('pdf-export-container');
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '1';
+                pdfContainer.style.position = 'absolute';
+                pdfContainer.style.top = '0';
+                pdfContainer.style.left = '0';
+                pdfContainer.style.zIndex = '9999';
+                
+                var citizenName = getFieldValue('citizenNameAr', 'غير محدد');
+                var currentDate = new Date().toLocaleDateString('ar-EG');
+                var refundAmount = document.getElementById('refundAmount').value;
+                var refundRequested = document.getElementById('refundRequested').value;
+                var documents = getDocumentsData();
+                
+                var documentsRows = '';
+                for (var i = 0; i < documents.length; i++) {
+                    documentsRows += `<tr><td>${documents[i].type}</td><td>${documents[i].description || '—'}</td></tr>`;
+                }
+                
+                var fullHtml = `
+                    <div class="pdf-cover">
+                        <h1>استبيان استرداد ضريبة المسكن الجديد</h1>
+                        <h3>New Housing Tax Refund Questionnaire - UAE Citizens</h3>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; margin-top: 30px;">
+                            <p><i class="fas fa-user-circle me-2"></i>المواطن: ${citizenName}</p>
+                            <p><i class="fas fa-id-card me-2"></i>رقم الهوية: ${getFieldValue('emiratesId')}</p>
+                            <p><i class="fas fa-home me-2"></i>نوع المسكن: ${getFieldValue('propertyType')}</p>
+                            <p><i class="fas fa-calendar me-2"></i>تاريخ التقرير: ${currentDate}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="pdf-section-title">1. بيانات المواطن الأساسية</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>الاسم الكامل (عربي)</td><td>${getFieldValue('citizenNameAr')}</td></tr>
+                                <tr><td>الاسم الكامل (إنجليزي)</td><td>${getFieldValue('citizenNameEn')}</td></tr>
+                                <tr><td>رقم الهوية الإماراتية</td><td>${getFieldValue('emiratesId')}</td></tr>
+                                <tr><td>رقم الهاتف</td><td>${getFieldValue('phoneNumber')}</td></tr>
+                                <tr><td>البريد الإلكتروني</td><td>${getFieldValue('email')}</td></tr>
+                                <tr><td>الإمارة</td><td>${getFieldValue('emirate')}</td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">2. معلومات المسكن</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>نوع المسكن</td><td>${getFieldValue('propertyType')}</td></tr>
+                                <tr><td>طريقة الحصول على المسكن</td><td>${getFieldValue('acquisitionMethod')}</td></tr>
+                                <tr><td>عنوان المسكن</td><td>${getFieldValue('propertyAddress')}</td></tr>
+                                <tr><td>رقم الصك / عقد الملكية</td><td>${getFieldValue('titleDeedNumber')}</td></tr>
+                                <tr><td>مساحة الأرض</td><td>${getFieldValue('landArea')} قدم²</td></tr>
+                                <tr><td>مساحة البناء</td><td>${getFieldValue('builtArea')} قدم²</td></tr>
+                                <tr><td>عدد الغرف</td><td>${getFieldValue('bedrooms')}</td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">3. تفاصيل التكاليف والضرائب</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>قيمة المسكن (قبل الضريبة)</td><td>${getFieldValue('propertyValue', '0')} درهم</td></tr>
+                                <tr><td>ضريبة القيمة المضافة المدفوعة (5%)</td><td>${getFieldValue('vatPaid', '0')} درهم</td></tr>
+                                <tr><td>رسوم التسجيل والخدمات</td><td>${getFieldValue('registrationFees', '0')} درهم</td></tr>
+                                <tr><td>رسوم المقاول</td><td>${getFieldValue('contractorFees', '0')} درهم</td></tr>
+                                <tr style="background: #e8f5e9;"><td><strong>قيمة الضريبة المستحقة للاسترداد</strong></td><td><strong>${refundAmount} درهم</strong></td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">4. حالة طلب الاسترداد</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>تم تقديم الطلب</td><td>${getFieldValue('refundRequested')}</td></tr>
+                                ${refundRequested === 'نعم' ? `<tr><td>تاريخ تقديم الطلب</td><td>${getFieldValue('refundDate')}</td></tr>` : ''}
+                                ${refundRequested === 'نعم' ? `<tr><td>حالة الطلب</td><td>${getFieldValue('refundStatus')}</td></tr>` : ''}
+                                ${refundRequested === 'نعم' ? `<tr><td>ملاحظات</td><td>${getFieldValue('refundNotes')}</td></tr>` : ''}
+                            </tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">5. المستندات المرفقة</h2>
+                        <table class="pdf-table"><thead><tr><th>نوع المستند</th><th>وصف المستند</th></tr></thead>
+                            <tbody>${documentsRows || '<tr><td colspan="2" class="text-center">لا توجد مستندات مرفقة</td></tr>'}</tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">6. معلومات إضافية</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>ملاحظات إضافية</td><td>${getFieldValue('additionalInfo')}</td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">7. الإقرار والتوقيع</h2>
+                        <table class="pdf-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+                            <tbody>
+                                <tr><td>اسم المواطن</td><td>${getFieldValue('declarantName')}</td></tr>
+                                <tr><td>التاريخ</td><td>${getFieldValue('declarationDate')}</td></tr>
+                                <tr><td>حالة الإقرار</td><td>${document.getElementById('declarationCheck').checked ? 'تم الإقرار' : 'لم يتم الإقرار'}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="page-break-before: always; margin-top: 40px;">
+                        <div class="pdf-footer">
+                            <div style="font-size: 20px; font-weight: 700; color: #52b788;">تكاليف - حلول أعمال ذكية</div>
+                            <div>دبي - الإمارات العربية المتحدة | +971 4 567 8901 | tax@takalief.com</div>
+                            <hr style="width: 150px; margin: 15px auto;">
+                            <p>تم تعبئة هذا الاستبيان لتقييم استرداد ضريبة المسكن الجديد</p>
+                            <p>تاريخ الإصدار: ${currentDate}</p>
+                            <p style="margin-top: 20px;">توقيع المواطن: _________________________</p>
+                            <p>جميع الحقوق محفوظة © 2026</p>
+                        </div>
+                    </div>
+                `;
+                
+                var pdfWrapper = document.createElement('div');
+                pdfWrapper.className = 'pdf-wrapper';
+                pdfWrapper.innerHTML = fullHtml;
+                pdfContainer.appendChild(pdfWrapper);
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                var canvas = await html2canvas(pdfContainer, { scale: 2, backgroundColor: '#ffffff', logging: false });
+                var imgData = canvas.toDataURL('image/png');
+                var imgWidth = 210;
+                var pageHeight = 297;
+                var imgHeight = (canvas.height * imgWidth) / canvas.width;
+                var heightLeft = imgHeight;
+                var position = 0;
+                
+                var pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                heightLeft -= pageHeight;
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                    heightLeft -= pageHeight;
+                }
+                
+                pdf.save('Housing_Tax_Refund_' + citizenName.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, '_') + '_' + new Date().toISOString().slice(0,10) + '.pdf');
+                
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '0';
+                pdfContainer.style.position = 'fixed';
+                pdfContainer.style.top = '-99999px';
+                
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+                alert('تم تصدير استبيان PDF بنجاح!');
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+                var exportBtn = event.target;
+                exportBtn.innerHTML = '<i class="fas fa-file-pdf me-2"></i> تصدير التقرير (PDF)';
+                exportBtn.disabled = false;
+            }
+        }
+        
+        document.getElementById('propertyValue').addEventListener('input', function() { calculateRefund(); refreshPreview(); });
+        document.getElementById('vatPaid').addEventListener('input', function() { calculateRefund(); refreshPreview(); });
+        
+        window.onload = function() {
+            calculateRefund();
+            toggleRefundDetails();
+            refreshPreview();
+        };
+    </script>
+</body>
+</html>
